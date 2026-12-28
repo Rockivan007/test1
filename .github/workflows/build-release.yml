@@ -1,0 +1,35 @@
+name: Build and publish CamQuality Probe
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "native/camprobe.c"
+      - "build.sh"
+      - ".github/workflows/build-release.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Linux x86_64 library
+        run: |
+          chmod +x build.sh
+          ./build.sh
+      - name: Publish latest release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: camprobe-latest
+          name: CamQuality Probe (latest)
+          target_commitish: main
+          prerelease: true
+          make_latest: false
+          files: native/libsunbird_camprobe.so
+          fail_on_unmatched_files: true
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

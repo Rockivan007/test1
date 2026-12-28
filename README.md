@@ -8,7 +8,7 @@ Este plugin inspecciona el índice interno de Phoenix para localizar funciones r
 
 1. En Sunbird abre **Settings → Sunbird → Plugins**.
 2. Pulsa **+ URL** e instala:
-   `https://raw.githubusercontent.com/Rockivan007/test1/main/index.js`
+   `https://raw.githubusercontent.com/Rockivan007/test1/main/camquality-probe.js`
 3. Acepta el permiso **native** cuando Sunbird lo solicite.
 4. Abre DevTools con **Ctrl+Shift+X** y consulta **Console**. Deben aparecer mensajes que empiezan por `CamQuality Probe:`.
 
